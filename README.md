@@ -1,4 +1,4 @@
-#Motion Lab
+# Motion Lab
 
 A collection of modern web animations, visual effects, interactive elements, and CSS experiments built with pure HTML, CSS, and JavaScript.
 
