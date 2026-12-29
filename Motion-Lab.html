@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<title>Motion Lab — Web Effects Playground</title>
+<style>
+:root{--bg:#090b12;--panel:#111522;--line:#252c3d;--text:#edf1ff;--muted:#9ba6bd;--accent:#9b8cff;--cyan:#66e5e0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#242044 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:54px 20px 34px;text-align:center;max-width:900px;margin:auto}header .tag{display:inline-block;border:1px solid #514a83;background:#211d3c;color:#c9c0ff;border-radius:99px;padding:5px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(35px,8vw,64px);line-height:1.03;margin:18px 0 12px;letter-spacing:-.055em}h1 span{background:linear-gradient(90deg,#a99bff,#67e7e2);color:transparent;background-clip:text}
+header p{color:var(--muted);max-width:600px;margin:0 auto}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow:auto;padding:10px 14px;background:#090b12df;backdrop-filter:blur(18px);border-block:1px solid #ffffff12;scrollbar-width:none}
+nav a{white-space:nowrap;color:#c4cbe0;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:12px}nav a:active{background:#292347}
+main{max-width:1050px;margin:auto;padding:26px 16px 80px}.section{scroll-margin-top:75px;margin:30px 0 48px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}.section h2{font-size:24px;letter-spacing:-.03em;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.card{background:linear-gradient(145deg,#151a2a,#0e121d);border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0}
+.preview{height:175px;position:relative;display:grid;place-items:center;overflow:hidden;background:#0a0e18;border-bottom:1px solid var(--line);padding:16px;text-align:center}
+.card-body{padding:14px 15px 16px}.card h3{font-size:15px;margin:0 0 3px}.card p{font-size:12px;color:var(--muted);margin:0}.demo{font-size:clamp(18px,4vw,26px);font-weight:750;letter-spacing:-.04em}
+.small{font-size:12px;color:#aeb8ce;margin-top:9px}
+button{font:inherit;cursor:pointer;color:var(--text);background:#25213e;border:1px solid #5a508e;border-radius:10px;padding:9px 13px}
+button:active{transform:scale(.97)}
+/* text effects */
+.type{overflow:hidden;border-right:2px solid var(--cyan);white-space:nowrap;animation:typing 3.5s steps(22,end) infinite,caret .7s step-end infinite;max-width:0}
+@keyframes typing{0%,10%{max-width:0}65%,85%{max-width:100%}100%{max-width:0}}
+@keyframes caret{50%{border-color:transparent}}
+.wave span{display:inline-block;animation:wave 1.3s ease-in-out infinite}.wave span:nth-child(2n){animation-delay:.12s}.wave span:nth-child(3n){animation-delay:.24s}@keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px);color:var(--cyan)}}
+.gradient-text{background:linear-gradient(90deg,#a18cff,#64e7e1,#ff9dc7,#a18cff);background-size:250% auto;color:transparent;background-clip:text;animation:grad 4s linear infinite}@keyframes grad{to{background-position:250% center}}
+.glitch{position:relative;color:white;animation:glitch 2s infinite}.glitch:before,.glitch:after{content:attr(data-text);position:absolute;inset:0}.glitch:before{color:#5ff;transform:translate(2px,-1px);clip-path:inset(0 0 55% 0);animation:g1 1.8s infinite}.glitch:after{color:#f6a;transform:translate(-2px,1px);clip-path:inset(50% 0 0 0);animation:g2 1.5s infinite}@keyframes glitch{0%,90%,100%{transform:none}92%{transform:skew(5deg)}94%{transform:skew(-4deg)}}@keyframes g1{50%{transform:translate(-3px,1px)}}@keyframes g2{50%{transform:translate(3px,-1px)}}
+.blur-in{animation:blur 2.4s ease-in-out infinite}@keyframes blur{0%,100%{filter:blur(0);opacity:1}50%{filter:blur(7px);opacity:.45}}
+.float{animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-13px)}}
+.marquee{width:100%;overflow:hidden;white-space:nowrap;color:#c9c3ff}.marquee span{display:inline-block;padding-left:100%;animation:marquee 8s linear infinite}@keyframes marquee{to{transform:translateX(-100%)}}
+/* glass and visual */
+.glass{padding:18px 24px;border:1px solid #ffffff50;border-radius:15px;background:linear-gradient(135deg,#ffffff30,#ffffff08);box-shadow:0 12px 35px #0007;backdrop-filter:blur(12px)}
+.glow{color:#d8d0ff;text-shadow:0 0 7px #a78bfa,0 0 22px #8b5cf6,0 0 38px #6d28d9}
+.shadow-box{width:105px;height:75px;border-radius:13px;background:linear-gradient(135deg,#a18cff,#55d9d3);box-shadow:0 15px 35px #8b5cf677}
+.inset-box{width:110px;height:76px;border-radius:14px;background:#151b2a;box-shadow:inset 7px 7px 14px #080b12,inset -7px -7px 14px #29334a}
+.border-run{padding:3px;border-radius:14px;background:linear-gradient(90deg,#9b8cff,#63e7e0,#ff9dc7,#9b8cff);background-size:300% 100%;animation:grad 3s linear infinite}.border-run div{background:#111522;border-radius:11px;padding:16px 23px;font-weight:700}
+.spotlight{background:radial-gradient(circle at var(--x,50%) var(--y,50%),#7762d866,transparent 38%),#101626}
+/* backgrounds */
+.mesh{background:radial-gradient(at 20% 25%,#7357c9 0,transparent 45%),radial-gradient(at 80% 70%,#177f87 0,transparent 45%),#101626;animation:meshmove 7s ease-in-out infinite alternate}@keyframes meshmove{to{background-position:50px -30px,-40px 30px,0 0}}
+.blobs:before,.blobs:after{content:"";position:absolute;width:115px;height:115px;border-radius:50%;filter:blur(3px);opacity:.8}.blobs:before{background:#9a75ff;left:18%;top:25%;animation:blob 5s infinite alternate}.blobs:after{background:#35c9c3;right:17%;bottom:10%;animation:blob 6s infinite alternate-reverse}@keyframes blob{to{transform:translate(35px,-20px) scale(1.25);border-radius:38% 62% 60% 40%}}
+.grid-bg{background-image:linear-gradient(#9c91ff20 1px,transparent 1px),linear-gradient(90deg,#9c91ff20 1px,transparent 1px);background-size:22px 22px}
+.stars{background:radial-gradient(1.5px 1.5px at 15% 25%,#fff,transparent),radial-gradient(2px 2px at 75% 35%,#fff,transparent),radial-gradient(1px 1px at 50% 80%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 80%,#fff,transparent),#090d19;background-size:130px 130px;animation:star 8s linear infinite}@keyframes star{to{background-position:0 130px}}
+.wave-bg{background:linear-gradient(135deg,#1b1b49,#0d3440);isolation:isolate}.wave-bg:after{content:"";position:absolute;bottom:-65px;left:-10%;width:120%;height:120px;background:#4a9fa7aa;border-radius:45%;animation:water 5s ease-in-out infinite alternate;z-index:-1}@keyframes water{to{transform:translateX(8%) rotate(8deg)}}
+/* hover */
+.hover-card{transition:transform .35s,box-shadow .35s,border-color .35s}.hover-card:hover{transform:translateY(-7px);border-color:#8e80e9;box-shadow:0 14px 32px #7664d633}
+.hover-btn{transition:.25s}.hover-btn:hover{background:#7062c7;box-shadow:0 0 22px #9b8cff88;transform:translateY(-3px)}
+.under{position:relative}.under:after{content:"";position:absolute;left:0;bottom:-7px;width:100%;height:2px;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:transform .35s}.under:hover:after{transform:scaleX(1)}
+.ripple{position:relative;overflow:hidden}.ripple:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#ffffff88;left:50%;top:50%;transform:translate(-50%,-50%) scale(0);opacity:0}.ripple:active:after{animation:ripple .55s ease-out}@keyframes ripple{to{transform:translate(-50%,-50%) scale(16);opacity:0}}
+.tilt{transition:transform .15s ease-out;background:linear-gradient(135deg,#27204c,#12464b);border:1px solid #7468ba;border-radius:16px;padding:20px 26px;box-shadow:0 15px 25px #0006}
+/* scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#9b8cff,#66e5e0);z-index:50}
+.scroll-stage{height:130px;display:grid;place-items:center;background:linear-gradient(120deg,#171d31,#242044);border-radius:12px;overflow:hidden}
+.scroll-chip{padding:12px 18px;border-radius:12px;background:#8876df;animation:float 2s infinite}
+footer{text-align:center;color:#7e89a2;padding:28px 16px;border-top:1px solid var(--line);font-size:12px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="progress"></div>
+<header>
+<div class="tag">HTML · CSS · JavaScript</div>
+<h1>Motion <span>Lab.</span></h1>
+<p>Playground kecil untuk melihat berbagai efek visual dan animasi web secara langsung. Scroll, arahkan kursor, dan tekan tombol untuk mencoba.</p>
+</header>
+<nav>
+<a href="#text">Text</a><a href="#glass">Glass & Visual</a><a href="#background">Background</a><a href="#scroll">Scroll</a><a href="#hover">Hover & Interaction</a><a href="#three">3D CSS</a>
+</nav>
+<main>
+<section class="section" id="text"><div class="section-head"><div><h2>01. Text Animations</h2><p>Animasi tipografi yang berjalan terus atau berulang.</p></div></div><div class="grid">
+<article class="card"><div class="preview"><div class="demo type">Hello, creative world!</div></div><div class="card-body"><h3>Typewriter Effect</h3><p>Teks seolah sedang diketik, lalu mengulang.</p></div></article>
+<article class="card"><div class="preview"><div class="demo wave">W A V E</div></div><div class="card-body"><h3>Wave Text</h3><p>Setiap huruf bergerak naik-turun bergantian.</p></div></article>
+<article class="card"><div class="preview"><div class="demo gradient-text">Color in motion</div></div><div class="card-body"><h3>Animated Gradient Text</h3><p>Warna gradasi terus bergeser melewati teks.</p></div></article>
+<article class="card"><div class="preview"><div class="demo glitch" data-text="SYSTEM ONLINE">SYSTEM ONLINE</div></div><div class="card-body"><h3>Glitch Text</h3><p>Efek gangguan digital dengan lapisan warna.</p></div></article>
+<article class="card"><div class="preview"><div class="demo blur-in">Dream beyond.</div></div><div class="card-body"><h3>Blur Reveal</h3><p>Teks bergantian tajam dan buram.</p></div></article>
+<article class="card"><div class="preview"><div class="marquee"><span>✦ DESIGN · CREATE · EXPLORE · DESIGN · CREATE · EXPLORE · </span></div></div><div class="card-body"><h3>Marquee Text</h3><p>Teks berjalan horizontal tanpa berhenti.</p></div></article>
+<article class="card"><div class="preview"><div class="demo float">Floating words</div></div><div class="card-body"><h3>Floating Text</h3><p>Teks mengambang naik dan turun.</p></div></article>
+</div></section>
+
+<section class="section" id="glass"><div class="section-head"><div><h2>02. Glass & Visual Effects</h2><p>Efek material, cahaya, blur, dan bayangan.</p></div></div><div class="grid">
+<article class="card"><div class="preview mesh"><div class="glass">Frosted Glass</div></div><div class="card-body"><h3>Glassmorphism</h3><p>Panel transparan dengan blur pada area belakangnya.</p></div></article>
+<article class="card"><div class="preview"><div class="demo glow">NEON GLOW</div></div><div class="card-body"><h3>Neon Glow</h3><p>Cahaya berpendar di sekitar teks.</p></div></article>
+<article class="card"><div class="preview"><div class="shadow-box"></div></div><div class="card-body"><h3>Box Shadow</h3><p>Bayangan di luar elemen untuk memberi kedalaman.</p></div></article>
+<article class="card"><div class="preview"><div class="inset-box"></div></div><div class="card-body"><h3>Inset Shadow</h3><p>Bayangan berada di bagian dalam elemen.</p></div></article>
+<article class="card"><div class="preview"><div class="border-run"><div>Animated Border</div></div></div><div class="card-body"><h3>Gradient Border Animation</h3><p>Warna border bergerak mengelilingi panel.</p></div></article>
+<article class="card"><div class="preview spotlight" data-spot><div class="glass">Move your finger / cursor</div></div><div class="card-body"><h3>Spotlight Effect</h3><p>Cahaya mengikuti posisi pointer atau sentuhan.</p></div></article>
+</div></section>
+
+<section class="section" id="background"><div class="section-head"><div><h2>03. Background Effects</h2><p>Latar belakang yang membuat halaman terasa hidup.</p></div></div><div class="grid">
+<article class="card"><div class="preview mesh"><div class="demo">Mesh Gradient</div></div><div class="card-body"><h3>Animated Mesh Gradient</h3><p>Beberapa gradasi warna membentuk latar dinamis.</p></div></article>
+<article class="card"><div class="preview blobs"><div class="demo" style="z-index:1">Liquid Blobs</div></div><div class="card-body"><h3>Blob Animation</h3><p>Bentuk abstrak bergerak dan berubah ukuran.</p></div></article>
+<article class="card"><div class="preview grid-bg"><div class="demo">GRID / INTERFACE</div></div><div class="card-body"><h3>Grid Background</h3><p>Pola garis kotak untuk nuansa teknologi.</p></div></article>
+<article class="card"><div class="preview stars"><div class="demo">Starfield</div></div><div class="card-body"><h3>Starfield Background</h3><p>Bintang-bintang kecil bergerak seperti ruang angkasa.</p></div></article>
+<article class="card"><div class="preview wave-bg"><div class="demo">Ocean motion</div></div><div class="card-body"><h3>Animated Wave</h3><p>Lapisan gelombang bergerak di bagian bawah.</p></div></article>
+</div></section>
+
+<section class="section" id="scroll"><div class="section-head"><div><h2>04. Scroll Effects</h2><p>Efek yang aktif saat halaman digulir.</p></div></div><div class="grid">
+<article class="card"><div class="preview"><div class="demo">Scroll to reveal ↓</div></div><div class="card-body"><h3>Scroll Reveal</h3><p>Contoh langsungnya ada di bawah. Elemen muncul saat masuk layar.</p></div></article>
+<article class="card"><div class="preview"><div class="demo" id="scrollCount">0%</div></div><div class="card-body"><h3>Scroll Progress</h3><p>Garis tipis di paling atas halaman menunjukkan progres scroll.</p></div></article>
+<article class="card"><div class="preview"><div class="scroll-stage"><div class="scroll-chip">I appear on scroll</div></div></div><div class="card-body"><h3>Scroll-triggered Reveal</h3><p>Scroll sedikit ke bawah untuk melihat elemen di bawah ini.</p></div></article>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card reveal"><div class="card-body"><h3>Reveal section A</h3><p>Bagian ini muncul ketika masuk ke viewport.</p></div></div>
+<div class="card reveal"><div class="card-body"><h3>Reveal section B</h3><p>Efek yang sama, dengan transisi bertahap.</p></div></div>
+<div class="card reveal"><div class="card-body"><h3>Reveal section C</h3><p>Scroll ke bawah untuk memicu animasinya.</p></div></div>
+</div></section>
+
+<section class="section" id="hover"><div class="section-head"><div><h2>05. Hover & Interaction</h2><p>Coba arahkan kursor atau sentuh elemen-elemen ini.</p></div></div><div class="grid">
+<article class="card hover-card"><div class="preview"><div class="demo">Hover this card</div></div><div class="card-body"><h3>Lift Hover</h3><p>Kartu naik sedikit dan mendapat bayangan.</p></div></article>
+<article class="card"><div class="preview"><button class="hover-btn">Hover me</button></div><div class="card-body"><h3>Button Glow</h3><p>Tombol berubah warna dan bercahaya saat hover.</p></div></article>
+<article class="card"><div class="preview"><div class="demo under">Explore more</div></div><div class="card-body"><h3>Animated Underline</h3><p>Garis bawah muncul dengan animasi.</p></div></article>
+<article class="card"><div class="preview"><button class="ripple">Tap / Click me</button></div><div class="card-body"><h3>Ripple Effect</h3><p>Gelombang singkat ketika tombol ditekan.</p></div></article>
+<article class="card"><div class="preview"><div class="tilt" data-tilt><strong>3D TILT</strong><br><small>Move pointer</small></div></div><div class="card-body"><h3>3D Tilt Interaction</h3><p>Panel miring mengikuti posisi pointer atau sentuhan.</p></div></article>
+</div></section>
+
+<section class="section" id="three"><div class="section-head"><div><h2>06. 3D CSS Effects</h2><p>3D sederhana tanpa Three.js atau library tambahan.</p></div></div><div class="grid">
+<article class="card"><div class="preview" style="perspective:500px"><div class="tilt float" style="transform:rotateY(-22deg) rotateX(12deg)">3D CARD</div></div><div class="card-body"><h3>3D Transform</h3><p>Rotasi perspektif menggunakan CSS transform.</p></div></article>
+<article class="card"><div class="preview" style="perspective:500px"><div class="demo" style="animation:spin3d 4s linear infinite;transform-style:preserve-3d">◈ 3D ROTATE</div></div><div class="card-body"><h3>3D Rotation</h3><p>Teks berputar pada sumbu Y dengan perspektif.</p></div></article>
+</div></section>
+</main>
+<footer>Motion Lab · Dibuat dengan HTML, CSS, dan JavaScript murni · No framework</footer>
+<style>@keyframes spin3d{to{transform:rotateY(360deg)}}</style>
+<script>
+const progress=document.getElementById('progress'),count=document.getElementById('scrollCount');
+function updateScroll(){const max=document.documentElement.scrollHeight-innerHeight;const value=max>0?scrollY/max*100:0;progress.style.width=value+'%';if(count)count.textContent=Math.round(value)+'%'}
+addEventListener('scroll',updateScroll,{passive:true});updateScroll();
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.querySelectorAll('[data-spot]').forEach(el=>{
+ const move=e=>{const r=el.getBoundingClientRect();const p=e.touches?e.touches[0]:e;el.style.setProperty('--x',(p.clientX-r.left)+'px');el.style.setProperty('--y',(p.clientY-r.top)+'px')};
+ el.addEventListener('pointermove',move);el.addEventListener('touchmove',move,{passive:true});
+});
+document.querySelectorAll('[data-tilt]').forEach(el=>{
+ const move=e=>{const r=el.getBoundingClientRect();const p=e.touches?e.touches[0]:e;const x=(p.clientX-r.left)/r.width-.5;const y=(p.clientY-r.top)/r.height-.5;el.style.transform=`perspective(500px) rotateY(${x*22}deg) rotateX(${-y*22}deg)`};
+ const reset=()=>el.style.transform='perspective(500px) rotateY(0) rotateX(0)';
+ el.addEventListener('pointermove',move);el.addEventListener('pointerleave',reset);el.addEventListener('touchmove',move,{passive:true});el.addEventListener('touchend',reset);
+});
+</script>
+</body></html>
