@@ -70,7 +70,7 @@ You can run Motion Lab locally in just a few steps.
 
 1. Clone this repository:
    
-   git clone https://github.com/YOUR_USERNAME/motion-lab.git
+   git clone https://github.com/N1Z4AMM/motion-lab.git
 
 2. Open the project folder.
 
